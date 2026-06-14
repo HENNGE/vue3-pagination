@@ -1,18 +1,36 @@
 <template>
-  <ul class="Pagination">
+  <ul class="Pagination" role="navigation" aria-label="Pagination">
     <li v-if="!hideFirstButton" class="PaginationControl">
-      <icon-page-first
-        class="Control"
-        :class="{ 'Control-active': isPrevControlsActive }"
+      <button
+        type="button"
+        class="ControlButton"
+        aria-label="Go to first page"
+        :aria-disabled="!isPrevControlsActive"
         @click="goToFirst"
-      />
+      >
+        <icon-page-first
+          class="Control"
+          :class="{ 'Control-active': isPrevControlsActive }"
+          aria-hidden="true"
+          focusable="false"
+        />
+      </button>
     </li>
     <li class="PaginationControl">
-      <icon-chevron-left
-        class="Control"
-        :class="{ 'Control-active': isPrevControlsActive }"
+      <button
+        type="button"
+        class="ControlButton"
+        aria-label="Go to previous page"
+        :aria-disabled="!isPrevControlsActive"
         @click="goToPrev"
-      />
+      >
+        <icon-chevron-left
+          class="Control"
+          :class="{ 'Control-active': isPrevControlsActive }"
+          aria-hidden="true"
+          focusable="false"
+        />
+      </button>
     </li>
     <v-page
       v-for="page in pagination"
@@ -23,18 +41,36 @@
       @update="updatePageHandler"
     />
     <li class="PaginationControl">
-      <icon-chevron-right
-        class="Control"
-        :class="{ 'Control-active': isNextControlsActive }"
+      <button
+        type="button"
+        class="ControlButton"
+        aria-label="Go to next page"
+        :aria-disabled="!isNextControlsActive"
         @click="goToNext"
-      />
+      >
+        <icon-chevron-right
+          class="Control"
+          :class="{ 'Control-active': isNextControlsActive }"
+          aria-hidden="true"
+          focusable="false"
+        />
+      </button>
     </li>
     <li v-if="!hideLastButton" class="PaginationControl">
-      <icon-page-last
-        class="Control"
-        :class="{ 'Control-active': isNextControlsActive }"
+      <button
+        type="button"
+        class="ControlButton"
+        aria-label="Go to last page"
+        :aria-disabled="!isNextControlsActive"
         @click="goToLast"
-      />
+      >
+        <icon-page-last
+          class="Control"
+          :class="{ 'Control-active': isNextControlsActive }"
+          aria-hidden="true"
+          focusable="false"
+        />
+      </button>
     </li>
   </ul>
 </template>
@@ -192,6 +228,21 @@ export default defineComponent({
   align-items: center;
 }
 
+.ControlButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: not-allowed;
+
+  &[aria-disabled='false'],
+  &:not([aria-disabled]) {
+    cursor: pointer;
+  }
+}
+
 .Control {
   position: relative;
   display: block;
@@ -202,10 +253,9 @@ export default defineComponent({
 
   &-active {
     fill: $black_01;
-    cursor: pointer;
     transition: fill 0.2s ease-in-out;
 
-    &:hover {
+    .ControlButton:hover & {
       fill: $black_00;
       transition: fill 0.2s ease-in-out;
     }
