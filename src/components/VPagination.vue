@@ -1,18 +1,20 @@
 <template>
   <ul class="Pagination">
-    <li v-if="!hideFirstButton" class="PaginationControl">
-      <icon-page-first
-        class="Control"
-        :class="{ 'Control-active': isPrevControlsActive }"
-        @click="goToFirst"
-      />
+    <li v-if="!hideFirstButton" class="PaginationControl" @click="goToFirst">
+      <slot name="first-page-icon" :is-active="isPrevControlsActive">
+        <icon-page-first
+          class="Control"
+          :class="{ 'Control-active': isPrevControlsActive }"
+        />
+      </slot>
     </li>
-    <li class="PaginationControl">
-      <icon-chevron-left
-        class="Control"
-        :class="{ 'Control-active': isPrevControlsActive }"
-        @click="goToPrev"
-      />
+    <li class="PaginationControl" @click="goToPrev">
+      <slot name="prev-page-icon" :is-active="isPrevControlsActive">
+        <icon-chevron-left
+          class="Control"
+          :class="{ 'Control-active': isPrevControlsActive }"
+        />
+      </slot>
     </li>
     <v-page
       v-for="page in pagination"
@@ -22,19 +24,21 @@
       :active-color="activeColor"
       @update="updatePageHandler"
     />
-    <li class="PaginationControl">
-      <icon-chevron-right
-        class="Control"
-        :class="{ 'Control-active': isNextControlsActive }"
-        @click="goToNext"
-      />
+    <li class="PaginationControl" @click="goToNext">
+      <slot name="next-page-icon" :is-active="isNextControlsActive">
+        <icon-chevron-right
+          class="Control"
+          :class="{ 'Control-active': isNextControlsActive }"
+        />
+      </slot>
     </li>
-    <li v-if="!hideLastButton" class="PaginationControl">
-      <icon-page-last
-        class="Control"
-        :class="{ 'Control-active': isNextControlsActive }"
-        @click="goToLast"
-      />
+    <li v-if="!hideLastButton" class="PaginationControl" @click="goToLast">
+      <slot name="last-page-icon" :is-active="isNextControlsActive">
+        <icon-page-last
+          class="Control"
+          :class="{ 'Control-active': isNextControlsActive }"
+        />
+      </slot>
     </li>
   </ul>
 </template>
