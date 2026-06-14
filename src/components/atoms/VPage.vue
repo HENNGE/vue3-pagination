@@ -8,6 +8,7 @@
       class="Page"
       type="button"
       :aria-label="`Go to page ${page}`"
+      :aria-current="isActive ? 'page' : undefined"
       :class="{ 'Page-active': isActive }"
       :style="`background-color: ${isActive ? activeColor : 'transparent'};`"
       @click="clickHandler"
